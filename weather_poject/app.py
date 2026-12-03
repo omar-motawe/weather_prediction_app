@@ -1,13 +1,14 @@
+import os
 import streamlit as st
 import numpy as np
 import joblib
 
-st.set_page_config(page_title="توقع درجة الحرارة", page_icon="🌤️")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 @st.cache_resource
 def load_models():
-    model = joblib.load('weather_model.pkl')
-    scaler = joblib.load('weather_scaler.pkl')
+    model = joblib.load(os.path.join(BASE_DIR, 'weather_model.pkl'))
+    scaler = joblib.load(os.path.join(BASE_DIR, 'weather_scaler.pkl'))
     return model, scaler
 
 model, scaler = load_models()
